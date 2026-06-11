@@ -1,0 +1,6 @@
+ansible - core
+ansible - pylibssh
+jmespath
+netaddr
+paramiko
+

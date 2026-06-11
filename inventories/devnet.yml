@@ -1,0 +1,13 @@
+---
+all:
+  children:
+    iosxe:
+      hosts:
+        sandbox_iosxe:
+          ansible_host: devnetsandboxiosxec9k.cisco.com
+          ansible_port: 22
+          ansible_user: sylvia.nyoro
+          ansible_password: -Vd8Gt850RC-ht
+          ansible_become_password: -Vd8Gt850RC-ht
+          device_role: devnet_sandbox
+          site: cisco_devnet

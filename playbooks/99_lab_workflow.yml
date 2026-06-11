@@ -1,0 +1,40 @@
+---
+- name: CNS4107 End-to-End Automation Workflow
+  hosts: iosxe
+  gather_facts: false
+
+  vars:
+    ansible_connection: ansible.netcommon.network_cli
+    ansible_network_os: cisco.ios.ios
+
+  tasks:
+
+    - name: Verify connectivity
+      cisco.ios.ios_command:
+        commands:
+          - show clock
+
+    - name: Gather device facts
+      cisco.ios.ios_facts:
+        gather_subset:
+          - min
+
+    - name: Collect version information
+      cisco.ios.ios_command:
+        commands:
+          - show version
+      register: version_output
+
+    - name: Save workflow report
+      ansible.builtin.copy:
+        dest: "reports/{{ inventory_hostname }}_workflow_report.txt"
+        content: |
+          CNS4107 Workflow Report
+
+          Device: {{ inventory_hostname }}
+          Address: {{ ansible_host }}
+
+          === SHOW VERSION ===
+
+          {{ version_output.stdout[0] }}
+      delegate_to: localhost
